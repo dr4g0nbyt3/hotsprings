@@ -1,0 +1,22 @@
+---
+interface Props {
+  count?: number;
+}
+const { count = 14 } = Astro.props;
+const puffs = Array.from({ length: count }, (_, i) => ({
+  left: 5 + ((i * 91) / count) + (i % 2 === 0 ? 2 : -3),
+  delay: (i * 0.7) % 6,
+  size: 30 + ((i * 13) % 20),
+}));
+---
+
+<div class="pointer-events-none absolute inset-x-0 bottom-0 top-0 overflow-hidden">
+  {
+    puffs.map((p) => (
+      <div
+        class="absolute bottom-[55%] animate-steam rounded-full bg-white/70 blur-md"
+        style={`left:${p.left}%; width:${p.size}px; height:${p.size}px; animation-delay:${p.delay}s;`}
+      />
+    ))
+  }
+</div>

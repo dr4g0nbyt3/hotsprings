@@ -1,0 +1,286 @@
+---
+import Base from '../layouts/Base.astro';
+import Steam from '../components/Steam.astro';
+
+const MINT = import.meta.env.CAPYBRO_MINT || '9aVojM9SHJupzuyG8B1jx9QFt3yiJ7bqmhfzTNXgpump';
+const PUMP_URL = `https://pump.fun/coin/${MINT}`;
+const X_URL = 'https://x.com/capybrocoin';
+---
+
+<Base>
+  <main
+    class="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#a7dde4] via-onsen-water to-onsen-deep"
+  >
+    <!-- water ripples across the whole viewport -->
+    <div
+      class="pointer-events-none absolute inset-0 opacity-40"
+      style="background-image: radial-gradient(ellipse 50% 4% at 22% 18%, rgba(255,255,255,0.55) 0%, transparent 60%), radial-gradient(ellipse 40% 3% at 70% 32%, rgba(255,255,255,0.45) 0%, transparent 60%), radial-gradient(ellipse 60% 5% at 55% 55%, rgba(255,255,255,0.5) 0%, transparent 60%), radial-gradient(ellipse 35% 3% at 28% 74%, rgba(255,255,255,0.45) 0%, transparent 60%), radial-gradient(ellipse 50% 4% at 78% 88%, rgba(255,255,255,0.4) 0%, transparent 60%);"
+    >
+    </div>
+
+    <!-- floating yuzu fruits across the whole spring -->
+    <div
+      class="pointer-events-none absolute left-[8%] top-[14%] h-6 w-6 animate-drift rounded-full bg-onsen-yuzu shadow-md"
+      style="animation-delay:0s"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute right-[12%] top-[22%] h-5 w-5 animate-drift rounded-full bg-onsen-yuzu shadow-md"
+      style="animation-delay:2s"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute left-[24%] top-[48%] h-7 w-7 animate-drift rounded-full bg-onsen-yuzu shadow-md"
+      style="animation-delay:4s"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute right-[6%] top-[60%] h-5 w-5 animate-drift rounded-full bg-onsen-yuzu shadow-md"
+      style="animation-delay:1s"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute left-[60%] bottom-[12%] h-6 w-6 animate-drift rounded-full bg-onsen-yuzu shadow-md"
+      style="animation-delay:3s"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute left-[5%] bottom-[20%] h-5 w-5 animate-drift rounded-full bg-onsen-yuzu shadow-md"
+      style="animation-delay:5s"
+    >
+    </div>
+
+    <!-- steam puffs covering whole viewport -->
+    <Steam count={22} />
+
+    <!-- capybaras scattered across the whole page -->
+    <div id="capys" class="pointer-events-none absolute inset-0">
+      <!-- pointer-events-auto is added per-capy in the script -->
+    </div>
+
+    <!-- header -->
+    <header class="relative z-10 mx-auto max-w-5xl px-6 pt-10 text-center">
+      <h1
+        class="font-display text-5xl font-bold tracking-tight text-onsen-night drop-shadow-[0_2px_6px_rgba(255,255,255,0.6)] sm:text-7xl"
+      >
+        Capybro Hot Spring
+      </h1>
+      <div
+        class="mt-5 inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-white/70 px-4 py-2 text-sm font-semibold text-onsen-night shadow-sm backdrop-blur"
+      >
+        <span class="flex items-center gap-1">
+          <span class="inline-block h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span>
+          Live
+        </span>
+        <span class="text-onsen-night/40">•</span>
+        <span><span id="holder-count">…</span> capybros soaking</span>
+        <span class="text-onsen-night/40">•</span>
+        <span><span id="pool-total">…</span> $CAPYBRO in the spring</span>
+      </div>
+    </header>
+
+    <!-- loading state -->
+    <div
+      id="loading"
+      class="pointer-events-none absolute inset-x-0 top-1/2 z-0 flex justify-center text-white/90"
+    >
+      <div class="rounded-full bg-onsen-night/40 px-4 py-2 text-sm backdrop-blur">
+        Heating the spring…
+      </div>
+    </div>
+
+    <!-- error state -->
+    <div
+      id="error"
+      class="pointer-events-none absolute inset-x-0 top-1/2 z-0 hidden justify-center px-6 text-center text-white/90"
+    >
+      <div class="max-w-md rounded-2xl bg-onsen-night/70 p-5 backdrop-blur">
+        <p class="font-semibold">The spring is heating up…</p>
+        <p class="mt-1 text-sm opacity-80">
+          The Solana RPC is rate-limited. Add a free Helius key as
+          <code class="rounded bg-white/10 px-1.5">SOLANA_RPC</code>
+          in Netlify env vars to fill the spring.
+        </p>
+      </div>
+    </div>
+
+    <!-- spacer so footer sits below capybara area -->
+    <div class="h-[70vh] sm:h-[60vh]"></div>
+
+    <!-- footer buttons -->
+    <section
+      class="relative z-10 mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-3 px-4 pb-10 text-sm sm:px-8"
+    >
+      <a
+        href={PUMP_URL}
+        target="_blank"
+        rel="noopener"
+        class="rounded-full bg-onsen-sunset px-5 py-2.5 font-semibold text-white shadow-lg transition hover:scale-105"
+      >
+        Buy on pump.fun →
+      </a>
+      <a
+        href={X_URL}
+        target="_blank"
+        rel="noopener"
+        class="rounded-full bg-onsen-night px-5 py-2.5 font-semibold text-white shadow-lg transition hover:scale-105"
+      >
+        Follow on X →
+      </a>
+    </section>
+
+    <!-- darker waterline at bottom for depth -->
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-onsen-deep/60 to-transparent"
+    >
+    </div>
+  </main>
+</Base>
+
+<script>
+  function pickIndex(seed: string, modulo: number): number {
+    let h = 2166136261;
+    for (let i = 0; i < seed.length; i++) {
+      h ^= seed.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h) % modulo;
+  }
+  function pickFloat(seed: string, salt: string): number {
+    return pickIndex(seed + ':' + salt, 10_000) / 10_000;
+  }
+  function shortAddr(addr: string, head = 4, tail = 4): string {
+    if (addr.length <= head + tail + 1) return addr;
+    return `${addr.slice(0, head)}…${addr.slice(-tail)}`;
+  }
+  function formatAmount(n: number): string {
+    if (n >= 1_000_000_000) return (n / 1_000_000_000).toFixed(2) + 'B';
+    if (n >= 1_000_000) return (n / 1_000_000).toFixed(2) + 'M';
+    if (n >= 1_000) return (n / 1_000).toFixed(2) + 'K';
+    return n.toFixed(2);
+  }
+
+  const FUR_PALETTE = [
+    { fur: '#a87b56', dark: '#7e5a3d' },
+    { fur: '#c69366', dark: '#8d6240' },
+    { fur: '#9a6f4d', dark: '#6e4f37' },
+    { fur: '#b8865a', dark: '#866040' },
+    { fur: '#8f6a4a', dark: '#5e4631' },
+    { fur: '#d0a279', dark: '#9a7250' },
+  ];
+
+  function capySvg(fur: string, dark: string, withYuzu: boolean): string {
+    const yuzu = withYuzu
+      ? `<g><ellipse cx="60" cy="36" rx="7" ry="6" fill="#f4c95d"/><ellipse cx="58" cy="34" rx="2" ry="1.5" fill="#fde9a6"/><path d="M58 30 q2 -3 5 -1" stroke="#6b8e23" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>`
+      : '';
+    return `
+      <svg viewBox="0 0 120 90" width="100%" height="100%" class="drop-shadow-[0_6px_8px_rgba(31,55,79,0.25)]" aria-hidden="true">
+        <ellipse cx="60" cy="78" rx="48" ry="10" fill="rgba(58,138,153,0.45)"/>
+        <ellipse cx="60" cy="62" rx="42" ry="22" fill="${dark}"/>
+        <ellipse cx="60" cy="58" rx="40" ry="20" fill="${fur}"/>
+        <ellipse cx="34" cy="44" rx="6" ry="5" fill="${dark}"/>
+        <ellipse cx="86" cy="44" rx="6" ry="5" fill="${dark}"/>
+        <ellipse cx="34" cy="44" rx="3" ry="2.5" fill="#3a2a20" opacity="0.5"/>
+        <ellipse cx="86" cy="44" rx="3" ry="2.5" fill="#3a2a20" opacity="0.5"/>
+        <ellipse cx="60" cy="64" rx="18" ry="11" fill="${dark}" opacity="0.35"/>
+        <path d="M48 55 q4 -3 8 0" stroke="#2b1c14" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M64 55 q4 -3 8 0" stroke="#2b1c14" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <ellipse cx="44" cy="62" rx="4" ry="2.5" fill="#f4a6a0" opacity="0.7"/>
+        <ellipse cx="76" cy="62" rx="4" ry="2.5" fill="#f4a6a0" opacity="0.7"/>
+        <circle cx="56" cy="68" r="1.2" fill="#2b1c14"/>
+        <circle cx="64" cy="68" r="1.2" fill="#2b1c14"/>
+        <path d="M56 73 q4 3 8 0" stroke="#2b1c14" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        ${yuzu}
+      </svg>`;
+  }
+
+  // ---------- adaptive placement across the whole viewport ----------
+  // Capybaras live in a band from below the header (~28% from top) to above
+  // the footer (~88% from top). Grid adapts so 2 holders fill the band as
+  // nicely as 20 do.
+  const BAND_TOP = 30;
+  const BAND_BOTTOM = 84;
+
+  function gridFor(n: number) {
+    if (n <= 1) return { cols: 1, rows: 1 };
+    if (n <= 2) return { cols: 2, rows: 1 };
+    if (n <= 4) return { cols: 2, rows: 2 };
+    if (n <= 6) return { cols: 3, rows: 2 };
+    if (n <= 9) return { cols: 3, rows: 3 };
+    if (n <= 12) return { cols: 4, rows: 3 };
+    if (n <= 16) return { cols: 4, rows: 4 };
+    return { cols: 5, rows: 4 };
+  }
+  function sizeFor(n: number): string {
+    if (n <= 2) return 'clamp(160px, 26vw, 280px)';
+    if (n <= 4) return 'clamp(130px, 20vw, 230px)';
+    if (n <= 9) return 'clamp(110px, 16vw, 190px)';
+    if (n <= 16) return 'clamp(90px, 13vw, 150px)';
+    return 'clamp(78px, 11vw, 130px)';
+  }
+  function placement(index: number, owner: string, total: number) {
+    const { cols, rows } = gridFor(total);
+    const col = index % cols;
+    const row = Math.floor(index / cols);
+    const cellW = 100 / cols;
+    const bandH = BAND_BOTTOM - BAND_TOP;
+    const cellH = bandH / rows;
+    const jx = (pickFloat(owner, 'x') - 0.5) * cellW * 0.25;
+    const jy = (pickFloat(owner, 'y') - 0.5) * cellH * 0.25;
+    const left = col * cellW + cellW / 2 + jx;
+    const top = BAND_TOP + row * cellH + cellH / 2 + jy;
+    return { left, top };
+  }
+
+  type Holder = { owner: string; uiAmount: number };
+
+  async function loadHolders() {
+    const loading = document.getElementById('loading')!;
+    const errorEl = document.getElementById('error')!;
+    const root = document.getElementById('capys')!;
+    try {
+      const res = await fetch('/api/holders.json');
+      if (!res.ok) throw new Error('rpc');
+      const data = (await res.json()) as { holders: Holder[] };
+      const holders = (data.holders || []).slice(0, 20);
+
+      loading.style.display = 'none';
+      root.innerHTML = '';
+
+      let total = 0;
+      const capySize = sizeFor(holders.length);
+      holders.forEach((h, i) => {
+        total += h.uiAmount || 0;
+        const palette = FUR_PALETTE[pickIndex(h.owner, FUR_PALETTE.length)];
+        const withYuzu = pickIndex(h.owner + 'yuzu', 5) === 0;
+        const { left, top } = placement(i, h.owner, holders.length);
+        const wrap = document.createElement('div');
+        wrap.className =
+          'group pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 animate-bob hover:z-20';
+        wrap.style.left = left + '%';
+        wrap.style.top = top + '%';
+        wrap.style.width = capySize;
+        wrap.style.animationDelay = (pickFloat(h.owner, 'd') * 4).toFixed(2) + 's';
+        wrap.innerHTML = `
+          <div class="relative">
+            ${capySvg(palette.fur, palette.dark, withYuzu)}
+            <div class="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-onsen-night/90 px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-lg transition group-hover:opacity-100">
+              <div class="font-mono">${shortAddr(h.owner)}</div>
+              <div class="text-onsen-yuzu">${formatAmount(h.uiAmount || 0)} $CAPYBRO</div>
+            </div>
+          </div>`;
+        root.appendChild(wrap);
+      });
+
+      document.getElementById('holder-count')!.textContent = String(holders.length);
+      document.getElementById('pool-total')!.textContent = formatAmount(total);
+    } catch (e) {
+      loading.style.display = 'none';
+      errorEl.style.display = 'flex';
+      errorEl.classList.remove('hidden');
+    }
+  }
+
+  loadHolders();
+  setInterval(loadHolders, 120_000);
+</script>

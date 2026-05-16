@@ -1,0 +1,116 @@
+---
+interface Props {
+  fur?: string;
+  furDark?: string;
+  accessory?: 'yuzu' | 'towel' | 'none';
+  label?: string;
+  subLabel?: string;
+  size?: number;
+}
+
+const {
+  fur = '#a87b56',
+  furDark = '#7e5a3d',
+  accessory = 'none',
+  label = '',
+  subLabel = '',
+  size = 120,
+} = Astro.props;
+---
+
+<div
+  class="capy group relative inline-flex flex-col items-center"
+  style={`width:${size}px`}
+  data-label={label}
+>
+  <svg
+    viewBox="0 0 120 90"
+    width={size}
+    height={(size * 90) / 120}
+    class="drop-shadow-[0_6px_8px_rgba(31,55,79,0.25)]"
+    aria-hidden="true"
+  >
+    <!-- back hump under water hint -->
+    <ellipse cx="60" cy="78" rx="48" ry="10" fill="rgba(58,138,153,0.35)" />
+
+    <!-- body (head + back above water) -->
+    <ellipse cx="60" cy="62" rx="42" ry="22" fill={furDark} />
+    <ellipse cx="60" cy="58" rx="40" ry="20" fill={fur} />
+
+    <!-- ears -->
+    <ellipse cx="34" cy="44" rx="6" ry="5" fill={furDark} />
+    <ellipse cx="86" cy="44" rx="6" ry="5" fill={furDark} />
+    <ellipse cx="34" cy="44" rx="3" ry="2.5" fill="#3a2a20" opacity="0.5" />
+    <ellipse cx="86" cy="44" rx="3" ry="2.5" fill="#3a2a20" opacity="0.5" />
+
+    <!-- snout -->
+    <ellipse cx="60" cy="64" rx="18" ry="11" fill={furDark} opacity="0.35" />
+
+    <!-- eyes (closed, zen) -->
+    <path
+      d="M48 55 q4 -3 8 0"
+      stroke="#2b1c14"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <path
+      d="M64 55 q4 -3 8 0"
+      stroke="#2b1c14"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+
+    <!-- blush -->
+    <ellipse cx="44" cy="62" rx="4" ry="2.5" fill="#f4a6a0" opacity="0.7" />
+    <ellipse cx="76" cy="62" rx="4" ry="2.5" fill="#f4a6a0" opacity="0.7" />
+
+    <!-- nostrils -->
+    <circle cx="56" cy="68" r="1.2" fill="#2b1c14" />
+    <circle cx="64" cy="68" r="1.2" fill="#2b1c14" />
+
+    <!-- mouth -->
+    <path
+      d="M56 73 q4 3 8 0"
+      stroke="#2b1c14"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      fill="none"
+    />
+
+    {
+      accessory === 'yuzu' && (
+        <g>
+          <ellipse cx="60" cy="36" rx="7" ry="6" fill="#f4c95d" />
+          <ellipse cx="58" cy="34" rx="2" ry="1.5" fill="#fde9a6" />
+          <path
+            d="M58 30 q2 -3 5 -1"
+            stroke="#6b8e23"
+            stroke-width="1.5"
+            fill="none"
+            stroke-linecap="round"
+          />
+        </g>
+      )
+    }
+    {
+      accessory === 'towel' && (
+        <g>
+          <rect x="40" y="40" width="40" height="6" rx="2" fill="#ffffff" />
+          <rect x="40" y="40" width="40" height="2" rx="1" fill="#f4a6a0" />
+          <rect x="40" y="44" width="40" height="2" rx="1" fill="#f4a6a0" />
+        </g>
+      )
+    }
+  </svg>
+
+  {
+    label && (
+      <div class="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-onsen-night/90 px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-lg transition group-hover:opacity-100">
+        <div class="font-mono">{label}</div>
+        {subLabel && <div class="text-onsen-yuzu">{subLabel}</div>}
+      </div>
+    )
+  }
+</div>
